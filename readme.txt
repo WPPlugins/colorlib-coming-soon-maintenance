@@ -5,7 +5,7 @@
   Requires at least: 4.8
   Tested up to: 5.0
   Contributors: silkalns
-  Stable tag: trunk
+  Stable tag: 1.0.1
   License: GPLv2 or later  
   License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -70,6 +70,8 @@ If you enjoy using Colorlib Coming Soon for WordPress please leave a positive fe
 
 == Changelog ==
 
+= 1.0.1 =
+* Remove uninstall feedback
 
-= 1.0 =
+= 1.0.0 =
 * Initial release
