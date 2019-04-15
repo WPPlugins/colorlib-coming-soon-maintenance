@@ -3,10 +3,10 @@
 * Plugin Name: Coming Soon and Maintenance by Colorlib
 * Plugin URI: https://colorlib.com/
 * Description: Colorlib Coming Soon and Maintenance is a responsive coming soon WordPress plugin that comes with well designed coming soon page and lots of useful features including customization via Live Customizer, MailChimp integration, custom forms, and more.
-* Version: 1.0.5
+* Version: 1.0.6
 * Author: Colorlib
 * Author URI: https://colorlib.com/
-* Tested up to: 5.1
+* Tested up to: 5.1.1
 * Requires: 4.6 or higher
 * License: GPLv3 or later
 * License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -628,10 +628,10 @@ function ccsm_counter_dates( $timerDate ) {
 		$minutes = $interval->format( '%I' );
 		$seconds = $interval->format( '%S' );
 		//script needed info
-		$year   = $date->format( 'Y' );
-		$month  = $date->format( 'm' );
-		$day    = $date->format( 'd' );
-		$hour   = $date->format('H');
+		$year  = $date->format( 'Y' );
+		$month = $date->format( 'm' );
+		$day   = $date->format( 'd' );
+		$hour = $date->format('H');
 		$minute = $date->format('I');
         $second = $date->format('s');
 
@@ -897,3 +897,4 @@ ccsm_check_for_review();
 
 //Loading Plugin Theme Customizer Options
 require_once( 'includes/class-ccsm-customizer.php' );
+require_once( 'includes/class-colorlib-dashboard-widget-extend-feed.php' );
