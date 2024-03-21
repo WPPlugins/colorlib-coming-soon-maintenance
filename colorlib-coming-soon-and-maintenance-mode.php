@@ -3,10 +3,10 @@
 * Plugin Name: Coming Soon and Maintenance by Colorlib
 * Plugin URI: https://colorlib.com/
 * Description: Colorlib Coming Soon and Maintenance is a responsive coming soon WordPress plugin that comes with well designed coming soon page and lots of useful features including customization via Live Customizer, MailChimp integration, custom forms, and more.
-* Version: 1.0.99
+* Version: 1.1.0
 * Author: Colorlib
 * Author URI: https://colorlib.com/
-* Tested up to: 6.0
+* Tested up to: 6.5
 * Requires: 4.6 or higher
 * License: GPLv3 or later
 * License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -50,6 +50,7 @@ add_action( 'ccsm_header', 'ccsm_style_enqueue', 20 );
 add_action( 'ccsm_header', 'wp_print_scripts' );
 add_filter( 'ccsm_skip_redirect', 'ccsm_skip_redirect' );
 add_filter( 'ccsm_force_redirect', 'ccsm_force_redirect' );
+add_filter( 'rest_authentication_errors', 'ccsm_rest_restrict' );
 
 //loads the text domain for translation
 function ccsm_load_plugin_textdomain() {
@@ -117,6 +118,27 @@ function ccsm_template_redirect() {
             exit();
         }
     }
+}
+
+/**
+ * Restrict REST API access to non-logged-in users
+ *
+ * @param  WP_Error|mixed  $response  Result to send to the client. Usually a WP_REST_Response.
+ *
+ * @return WP_Error|mixed
+ */
+function ccsm_rest_restrict( $response ) {
+	// If user is logged in, don't restrict content
+	if ( is_user_logged_in() ) {
+		return $response;
+	}
+	$ccsm_options = get_option( 'ccsm_settings' );
+
+	if ( "1" === $ccsm_options['colorlib_coming_soon_activation'] ) {
+		return new WP_Error('403', __( 'Sorry, this content is restricted!', 'colorlib-coming-soon-maintenance' ));
+	}
+
+	return $response;
 }
 
 // enqueue template styles
